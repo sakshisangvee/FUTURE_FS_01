@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sakshi Sangve - Web Developer Portfolio. Projects, Skills, and Contact Information.">
+<meta name="keywords" content="Sakshi Sangve, Web Developer, Portfolio, HTML, CSS, JavaScript">
+<meta name="author" content="Sakshi Sangve">
+
+<title>Sakshi Sangve | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#8544a3;
+  color:#2d063a;
+  transition:0.4s;
+  overflow-x:hidden;
+}
+
+body.light{
+  background:white;
+  color:black;
+}
+
+#particles-js{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+nav{
+  position:fixed;
+  width:100%;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+}
+
+nav ul li{
+  margin-left:25px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:inherit;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#591359;
+}
+
+.menu{
+  display:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:50px;
+}
+
+.hero span{
+  color:#380243;
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#310234;
+  color:black;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+section{
+  padding:100px 40px;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:35px;
+}
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgb(165, 116, 210);
+  padding:20px;
+  border-radius:20px;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+/* SKILLS */
+.skills-container{
+  max-width:700px;
+  margin:auto;
+}
+
+.skill{
+  margin-bottom:25px;
+}
+
+.progress{
+  width:100%;
+  height:10px;
+  background:rgba(255,255,255,0.3);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  background:#2d033c;
+  border-radius:10px;
+}
+
+/* CONTACT FORM */
+.contact-form{
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+.contact-form button{
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  background:#8549aa;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav ul{
+    position:absolute;
+    top:60px;
+    right:-100%;
+    flex-direction:column;
+    background:rgba(0,0,0,0.8);
+    width:200px;
+    padding:20px;
+    transition:0.4s;
+  }
+
+  nav ul.active{
+    right:0;
+  }
+
+  nav ul li{
+    margin:15px 0;
+  }
+
+  .menu{
+    display:block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<nav>
+  <div class="logo">MyPortfolio</div>
+  <ul id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div>
+    <span onclick="toggleMode()">🌙</span>
+    <span class="menu" onclick="toggleMenu()">☰</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <h2>WELCOME TO MY PORTFOLIO</h2>
+  <h1>Hi, I'm <span>Sakshi Sangve</span></h1>
+  <h2><span id="typing"></span></h2>
+  
+</div>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <p style="max-width:600px;margin:auto;text-align:center;">
+    Passionate Web Developer skilled in building responsive and modern web applications using HTML, CSS, and JavaScript.Further more instrested in learning and exploring Artificial intelligence and machine learning.
+  </p>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects">
+
+    <div class="card">
+      <h3>E-commerce Website</h3>
+      <p>
+        A fully responsive online shopping platform built using HTML, CSS, and JavaScript.
+        Includes product listings, shopping cart functionality, and modern UI design.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Personal Portfolio</h3>
+      <p>
+        A creative and interactive portfolio website showcasing my skills, projects,
+        animations, and responsive design techniques.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Landing Page Design</h3>
+      <p>
+        A modern and responsive landing page built with clean UI principles,
+        smooth animations, and mobile-first design approach.
+      </p>
+    </div>
+
+  </div>
+</section>
+  <section id="skills">
+  <h2 class="section-title">My Skills</h2>
+
+  <div class="skills-container">
+
+    <div class="skill">
+      <h3>HTML5</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:95%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>CSS3</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:90%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>JavaScript</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:85%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>Responsive Web Design</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:85%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>Flexbox & CSS Grid</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:60%"></div>
+      </div>
+    </div>
+
+    
+
+    <div class="skill">
+      <h3>Web Animations</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:82%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>Git & GitHub</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:75%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <h3>Basic SEO</h3>
+      <div class="progress">
+        <div class="progress-bar" style="width:60%"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+
+  <form class="contact-form" action="https://formsubmit.co/your-email@gmail.com" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+new Typed("#typing", {
+  strings:["Web Developer","UI/UX Designer","Creative Coder"],
+  typeSpeed:50,
+  backSpeed:30,
+  loop:true
+});
+
+particlesJS("particles-js",{
+  particles:{ number:{value:80}, size:{value:3}, move:{speed:2}}
+});
+
+window.addEventListener("scroll", ()=>{
+  document.querySelectorAll("section").forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+function toggleMenu(){
+  document.getElementById("nav-links").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
